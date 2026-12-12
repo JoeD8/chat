@@ -884,7 +884,7 @@
       <div id="chatList" class="chat-list"></div>
       <div class="sidebar-footer">
         <span id="storageStats">0 chats</span>
-        <button id="clearAllBtn" class="msg-act-btn danger" type="button">Clear Current</button>
+        <button id="clearAllBtn" class="msg-act-btn danger" type="button">Clear Chat</button>
       </div>
     </aside>
 
@@ -947,7 +947,7 @@
             <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." autocomplete="off" />
             <button id="toggleKeyBtn" class="btn-secondary" type="button">Show</button>
           </div>
-          <div class="field-hint">Stored locally in your browser's localStorage and sent only to OpenRouter.</div>
+          <div class="field-hint">Stored locally.</div>
         </div>
 
         <div class="grid-2">
@@ -1861,7 +1861,7 @@
       el.clearAllBtn.addEventListener('click', () => {
         const chat = getActiveChat();
         if (!chat) return;
-        openConfirm('Clear Chat', 'Clear all messages in the current chat? (Re-adds intro message if set.)', 'Clear', () => {
+        openConfirm('Clear Chat', 'Clear all messages in the current chat?', 'Clear', () => {
           chat.messages = [];
           const intro = (settings.introMessage || '').trim();
           if (intro) chat.messages.push({ role: 'assistant', content: intro });
