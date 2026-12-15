@@ -897,7 +897,7 @@
           </button>
           <div class="title-stack">
             <div id="chatTitle" class="topbar-title">New Chat</div>
-            <div id="modelSubtitle" class="topbar-sub">z-ai/glm-5.3-flash</div>
+            <div id="modelSubtitle" class="topbar-sub">z-ai/glm-5.3-flash:floor</div>
           </div>
         </div>
         <div class="topbar-right">
@@ -953,7 +953,7 @@
         <div class="grid-2">
           <div class="field">
             <label for="modelInput">Model Name</label>
-            <input id="modelInput" type="text" placeholder="z-ai/glm-5.3-flash" />
+            <input id="modelInput" type="text" placeholder="z-ai/glm-5.3-flash:floor" />
           </div>
           <div class="field">
             <label for="reasoningSelect">Reasoning Effort</label>
@@ -1074,7 +1074,7 @@
 
       const DEFAULT_SETTINGS = {
         apiKey: '',
-        model: 'z-ai/glm-5.3-flash',
+        model: 'z-ai/glm-5.3-flash:floor',
         reasoningEffort: 'low',
         systemPrompt: 'End every message with [](remember "memory text") where the memory text is a one sentence description of how you responded, followed by a short list of any new characters, places, events, or details you added. Only list new facts, not details from the system prompt, user messages, or items stated in prior memories.',
         introMessage: '',
@@ -1442,7 +1442,7 @@
         if (!chat) return;
 
         el.chatTitle.textContent = chat.title || 'New Chat';
-        el.modelSubtitle.textContent = settings.model || 'z-ai/glm-5.3-flash';
+        el.modelSubtitle.textContent = settings.model || 'z-ai/glm-5.3-flash:floor';
 
         const { stats } = buildTrimmedMessages(chat.messages);
         el.contextPillText.textContent = stats.condensed > 0
@@ -1641,7 +1641,7 @@
           return;
         }
 
-        let modelToUse = settings.model.trim() || 'z-ai/glm-5.3-flash';
+        let modelToUse = settings.model.trim() || 'z-ai/glm-5.3-flash:floor';
         if (apiMessages.length > 0 && apiMessages[apiMessages.length - 1].role === 'user') {
           const lastApiContent = apiMessages[apiMessages.length - 1].content;
           if (lastApiContent.endsWith('--web')) {
@@ -1810,7 +1810,7 @@
         el.apiKeyInput.value = settings.apiKey || '';
         el.apiKeyInput.type = 'password';
         el.toggleKeyBtn.textContent = 'Show';
-        el.modelInput.value = settings.model || 'z-ai/glm-5.3-flash';
+        el.modelInput.value = settings.model || 'z-ai/glm-5.3-flash:floor';
         el.reasoningSelect.value = settings.reasoningEffort || 'low';
         el.systemPromptInput.value = settings.systemPrompt || '';
         el.introMessageInput.value = settings.introMessage || '';
@@ -1975,7 +1975,7 @@
       });
       el.saveSettingsBtn.addEventListener('click', () => {
         settings.apiKey = el.apiKeyInput.value.trim();
-        settings.model = el.modelInput.value.trim() || 'z-ai/glm-5.3-flash';
+        settings.model = el.modelInput.value.trim() || 'z-ai/glm-5.3-flash:floor';
         settings.reasoningEffort = el.reasoningSelect.value;
         settings.systemPrompt = el.systemPromptInput.value;
         settings.introMessage = el.introMessageInput.value;
